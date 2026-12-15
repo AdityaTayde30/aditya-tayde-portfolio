@@ -305,17 +305,3 @@ export function createWovenClothTexture(baseHex: string, goldTrim = false) {
 
   return finalizeTexture(canvas, 1, 1, true);
 }
-
-// Keep backwards-compatible exports in case referenced elsewhere
-export function createBasaltStoneTexture(repeatX = 4, repeatY = 2) {
-  return createBasaltStoneTextures(repeatX, repeatY).map;
-}
-export function createFlagstoneTexture(repeatX = 14, repeatY = 14) {
-  return createFlagstoneTextures(repeatX, repeatY).map;
-}
-export function createTeakWoodTexture(repeatX = 2, repeatY = 2) {
-  return createTeakWoodTextures(repeatX, repeatY).map;
-}
-export function createSahyadriTerrainTexture(repeatX = 24, repeatY = 24) {
-  return createSahyadriTerrainTextures(repeatX, repeatY).map;
-}

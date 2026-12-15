@@ -72,6 +72,20 @@ interface SceneProps {
   onOpenSection: (id: SectionId) => void;
 }
 
+let sharedSaffronClothMat: THREE.MeshStandardMaterial | null = null;
+function getSharedSaffronClothMat() {
+  if (!sharedSaffronClothMat) {
+    const tex = createWovenClothTexture('#e67619', true);
+    sharedSaffronClothMat = new THREE.MeshStandardMaterial({
+      map: tex,
+      roughness: 0.65,
+      metalness: 0.04,
+      side: THREE.DoubleSide,
+    });
+  }
+  return sharedSaffronClothMat;
+}
+
 /**
  * Animated swallow-tail Maratha Bhagwa Zenda banner with vertex-rippled cloth motion.
  */
@@ -88,8 +102,8 @@ function SaffronFlag({
 }) {
   const geom = useMemo(() => {
     // Segmented rectangular cloth grid tapered toward a double swallow-tail pennant
-    const segX = 12;
-    const segY = 6;
+    const segX = 8;
+    const segY = 2;
     const width = 1.65;
     const height = 0.78;
     const g = new THREE.PlaneGeometry(width, height, segX, segY);
@@ -108,6 +122,12 @@ function SaffronFlag({
     return g;
   }, []);
 
+  useEffect(() => {
+    return () => {
+      geom.dispose();
+    };
+  }, [geom]);
+
   const baseX = useMemo(() => {
     const pos = geom.attributes.position as THREE.BufferAttribute;
     const arr = new Float32Array(pos.count);
@@ -115,15 +135,7 @@ function SaffronFlag({
     return arr;
   }, [geom]);
 
-  const clothMat = useMemo(() => {
-    const tex = createWovenClothTexture('#e67619', true);
-    return new THREE.MeshStandardMaterial({
-      map: tex,
-      roughness: 0.65,
-      metalness: 0.04,
-      side: THREE.DoubleSide,
-    });
-  }, []);
+  const clothMat = useMemo(() => getSharedSaffronClothMat(), []);
 
   useFrame(({ clock }) => {
     if (reducedMotion) return;
@@ -138,7 +150,6 @@ function SaffronFlag({
       pos.setZ(i, wave);
     }
     pos.needsUpdate = true;
-    geom.computeVertexNormals();
   });
 
   return (
@@ -218,11 +229,13 @@ function TorchBrazier({
  */
 function SahyadriMountains({
   reducedMotion,
+  graphicsQuality,
   stoneMat,
   terrainMat,
   woodMat,
 }: {
   reducedMotion: boolean;
+  graphicsQuality: GraphicsQuality;
   stoneMat: THREE.Material;
   terrainMat: THREE.Material;
   woodMat: THREE.Material;
@@ -283,6 +296,12 @@ function SahyadriMountains({
     return geom;
   }, []);
 
+  useEffect(() => {
+    return () => {
+      plateauGeom.dispose();
+    };
+  }, [plateauGeom]);
+
   // Multi-tiered Sahyadri Deccan trap flat-top mountains (mesas) around the horizon
   const mesas = useMemo(() => {
     const items: {
@@ -315,9 +334,10 @@ function SahyadriMountains({
 
   // Multi-canopy Western Ghats forest trees around the hill slopes
   const trees = useMemo(() => {
+    const treeCount = graphicsQuality === 'low' ? 32 : 62;
     const arr: { x: number; z: number; s: number; rot: number }[] = [];
-    for (let i = 0; i < 62; i++) {
-      const a = (i / 62) * Math.PI * 2 + 0.09;
+    for (let i = 0; i < treeCount; i++) {
+      const a = (i / treeCount) * Math.PI * 2 + 0.09;
       const d = 39 + (i % 6) * 5.2;
       const x = Math.cos(a) * d;
       const z = Math.sin(a) * d;
@@ -325,7 +345,7 @@ function SahyadriMountains({
       arr.push({ x, z, s: 0.8 + (i % 5) * 0.24, rot: i * 1.1 });
     }
     return arr;
-  }, []);
+  }, [graphicsQuality]);
 
   const mistRef = useRef<THREE.Group>(null!);
   useFrame(({ clock }) => {
@@ -365,15 +385,15 @@ function SahyadriMountains({
             <cylinderGeometry args={[0.16, 0.34, 3.4, 7]} />
           </mesh>
           <mesh position={[0, 3.6, 0]} castShadow>
-            <dodecahedronGeometry args={[1.55, 1]} />
+            <dodecahedronGeometry args={[1.55, 0]} />
             <meshStandardMaterial color="#2a4320" roughness={0.9} />
           </mesh>
           <mesh position={[0.7, 3.2, 0.5]} castShadow>
-            <dodecahedronGeometry args={[1.05, 1]} />
+            <dodecahedronGeometry args={[1.05, 0]} />
             <meshStandardMaterial color="#345128" roughness={0.88} />
           </mesh>
           <mesh position={[-0.65, 4.0, -0.45]} castShadow>
-            <dodecahedronGeometry args={[1.15, 1]} />
+            <dodecahedronGeometry args={[1.15, 0]} />
             <meshStandardMaterial color="#3d5e2f" roughness={0.88} />
           </mesh>
         </group>
@@ -665,6 +685,22 @@ function FortWorldInner({
       roof: new THREE.MeshStandardMaterial({ color: 0x622f20, roughness: 0.68, metalness: 0.06 }),
     };
   }, []);
+
+  useEffect(() => {
+    return () => {
+      const disposedTex = new Set<THREE.Texture>();
+      Object.values(materials).forEach((mat) => {
+        (['map', 'bumpMap', 'roughnessMap'] as const).forEach((key) => {
+          const tex = key in mat ? (mat as THREE.MeshStandardMaterial)[key] : null;
+          if (tex && !disposedTex.has(tex)) {
+            disposedTex.add(tex);
+            tex.dispose();
+          }
+        });
+        mat.dispose();
+      });
+    };
+  }, [materials]);
 
   // Movement & Camera state in refs for zero-GC 60FPS loop
   const keysRef = useRef<Set<string>>(new Set());
@@ -1105,6 +1141,7 @@ function FortWorldInner({
       {/* Sahyadri Escarpments, Mesas & Forested Slopes */}
       <SahyadriMountains
         reducedMotion={reducedMotion}
+        graphicsQuality={graphicsQuality}
         stoneMat={materials.darkStone}
         terrainMat={materials.terrain}
         woodMat={materials.wood}
@@ -1229,7 +1266,7 @@ function FortWorldInner({
           <TorchBrazier
             position={[side * (GATE_HALF_W + 0.4), 0, WALL_CENTER + 3.1]}
             reducedMotion={reducedMotion}
-            withLight
+            withLight={graphicsQuality === 'high'}
             baseIntensity={isNight ? 24 : isSunrise ? 8 : 16}
           />
         </group>
@@ -1353,8 +1390,8 @@ function FortWorldInner({
         ))}
 
         {/* Flanking Royal Sabha Torch Braziers */}
-        <TorchBrazier position={[-4.2, 0.9, 3.0]} reducedMotion={reducedMotion} withLight baseIntensity={isSunrise ? 8 : 16} />
-        <TorchBrazier position={[4.2, 0.9, 3.0]} reducedMotion={reducedMotion} withLight baseIntensity={isSunrise ? 8 : 16} />
+        <TorchBrazier position={[-4.2, 0.9, 3.0]} reducedMotion={reducedMotion} withLight={graphicsQuality === 'high'} baseIntensity={isSunrise ? 8 : 16} />
+        <TorchBrazier position={[4.2, 0.9, 3.0]} reducedMotion={reducedMotion} withLight={graphicsQuality === 'high'} baseIntensity={isSunrise ? 8 : 16} />
 
         {/* Carved Royal Teak Entrance Door with Brass Boss */}
         <mesh position={[0, 3.0, -1.55]} material={materials.wood} castShadow>
@@ -1459,7 +1496,12 @@ export function MarathaFortCanvas(props: SceneProps) {
         shadows={props.graphicsQuality === 'low' ? false : 'percentage'}
         dpr={dpr}
         camera={{ fov: 55, near: 0.2, far: 380, position: [0, 5, 24] }}
-        gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.04 }}
+        gl={{
+          antialias: props.graphicsQuality !== 'low',
+          powerPreference: 'high-performance',
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.04,
+        }}
       >
         <FortWorldInner {...props} />
       </Canvas>

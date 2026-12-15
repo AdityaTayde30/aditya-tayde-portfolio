@@ -1,3 +1,8 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/((?!documents/|certificates/|badges/|resume/|assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

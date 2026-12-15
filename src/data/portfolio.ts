@@ -1081,58 +1081,46 @@ export interface DocumentArchiveItem {
   issueDate?: string;
   referenceNumber?: string;
   details: string;
-  image: string;
+  image?: string;
+  isPrivateProtected?: boolean;
 }
 
 export const PERSONAL_GOVT_DOCUMENTS: DocumentArchiveItem[] = [
   {
     id: 'birth-certificate',
-    title: 'Birth Certificate (Form-5)',
-    institutionOrAuthority:
-      'Government of Maharashtra, Health Department — Gram Panchayat Devli (Tq. Gangapur, Dist. Aurangabad)',
-    issueDate: '12/06/2012',
-    referenceNumber: 'Reg. No. 04 • Registered 30/06/2008',
+    title: 'Birth Certificate',
+    institutionOrAuthority: 'Government of Maharashtra — Civil Registration',
+    issueDate: 'Protected Record',
     details:
-      'Recorded Name: Aditya Santosh Tayde • Sex: Male • Date of Birth: 20/06/2008 • Place of Birth: Devli • Mother: Rohini Santosh Tayde • Father: Santosh Subhash Tayde.',
-    image: '/documents/doc_personal_p1.jpg',
+      'Verified civil birth registration record. Original scan, date & registration numbers withheld publicly for identity & family privacy.',
+    isPrivateProtected: true,
   },
   {
     id: 'caste-ncl-certificate',
-    title: 'Caste Certificate (Part-A) & Non-Creamy Layer Certificate (Part-B)',
-    institutionOrAuthority: 'Sub Divisional Officer, Vaijapur (Dist. Chhatrapati Sambhajinagar)',
-    issueDate: '12/06/2025',
-    referenceNumber: 'Outward No. 41393699948',
+    title: 'Caste Certificate & Non-Creamy Layer Certificate',
+    institutionOrAuthority: 'Government of Maharashtra — Revenue Authority',
+    issueDate: 'Protected Record',
     details:
-      'Caste: Maratha (SEBC Act 2024) • Non-Creamy Layer Certificate (Part-B) valid up to 31-Mar-2027 • Resident of Devli, Tq. Gangapur.',
-    image: '/documents/doc_personal_p2.jpg',
+      'Verified official category & Non-Creamy Layer documentation. Original scan, barcode & certificate IDs withheld publicly for security.',
+    isPrivateProtected: true,
   },
   {
     id: 'age-nationality-domicile',
     title: 'Certificate of Age, Nationality and Domicile',
-    institutionOrAuthority: 'Office of the Tehsildar, Gangapur (Dist. Chhatrapati Sambhajinagar)',
-    issueDate: '16/06/2025',
-    referenceNumber: 'Serial No. 41403586261',
+    institutionOrAuthority: 'Government of Maharashtra — Executive Magistrate',
+    issueDate: 'Protected Record',
     details:
-      'Certifies Aditya Santosh Tayde (DOB: 20/06/2008, Devli, Tq. Gangapur) is a Citizen of India and domiciled in the State of Maharashtra.',
-    image: '/documents/doc_personal_p3.jpg',
+      'Certifies Indian Nationality & Maharashtra State Domicile. Original scan, barcode & serial details withheld publicly for privacy.',
+    isPrivateProtected: true,
   },
   {
     id: 'aadhaar-card',
-    title: 'Aadhaar Card (Identity Document)',
+    title: 'Aadhaar Card (Identity Verification)',
     institutionOrAuthority: 'Government of India (UIDAI)',
-    issueDate: '08/07/2015',
-    referenceNumber: 'UID: •••• •••• 3803',
+    issueDate: 'Protected',
     details:
-      'Official identity record in the name of Aditya Santosh Tayde • Date of Birth: 20/06/2008 • Gender: Male.',
-    image: '/documents/doc_personal_p6.jpg',
-  },
-  {
-    id: 'iitb-campus-visit',
-    title: 'Personal Academic Visit Photograph — IIT Bombay Campus',
-    institutionOrAuthority: 'Personal Document Archive (Uploaded PDF)',
-    details:
-      'Campus visit photograph at Indian Institute of Technology Bombay (IIT Bombay) included in the uploaded personal document PDF.',
-    image: '/documents/doc_personal_p7.jpg',
+      'Official national identity record. Scan & UID number strictly omitted from public web hosting for identity protection.',
+    isPrivateProtected: true,
   },
 ];
 
@@ -1143,10 +1131,9 @@ export const EDUCATION_ACADEMIC_CERTIFICATES: DocumentArchiveItem[] = [
     institutionOrAuthority: 'Sanjivani University — School of Engineering & Technology',
     marksOrResult: 'Sem I SGPA: 7.95 • Sem II SGPA: 7.09 • Cumulative CGPA: 7.52 (44/44 Credits, PASS)',
     issueDate: '21 May 2026',
-    referenceNumber: 'PRN: 2125UIDM1030 • Serial No. 008305',
     details:
-      'Pattern 2025 First Year cumulative grade statement covering Semester I and Semester II.',
-    image: '/documents/doc_school_college_p7.jpg',
+      'Pattern 2025 First Year cumulative grade statement. Scan containing PRN, portrait photo, controller signature & personal details withheld publicly for privacy.',
+    isPrivateProtected: true,
   },
   {
     id: 'san-sem1-gradesheet',
@@ -1154,34 +1141,31 @@ export const EDUCATION_ACADEMIC_CERTIFICATES: DocumentArchiveItem[] = [
     institutionOrAuthority: 'Sanjivani University — School of Engineering & Technology',
     marksOrResult: 'SGPA: 7.95 • CGPA: 7.95 (22/22 Credits, PASS)',
     issueDate: '27 Nov 2025',
-    referenceNumber: 'PRN: 2125UIDM1030 • Serial No. 003028',
     details:
-      'Pattern 2025 First Year Semester I examination grade statement.',
-    image: '/documents/doc_school_college_p6.jpg',
+      'Pattern 2025 First Year Semester I grade statement. Scan containing PRN, portrait photo & signature withheld publicly for privacy.',
+    isPrivateProtected: true,
   },
   {
     id: 'school-leaving-certificate',
     title: 'School Leaving Certificate (Class X Completion)',
     institutionOrAuthority:
       'National Vidyamandir & Junior College, Ranjangaon (Pol), Tq. Gangapur, Dist. Chhatrapati Sambhajinagar',
-    marksOrResult: 'Std. 10th (June 2024, Seat No. K037247) • Progress & Conduct: Good',
+    marksOrResult: 'Std. 10th (June 2024) • Progress & Conduct: Good',
     issueDate: '21/05/2025',
-    referenceNumber: 'Cert No. 240 • Gen Reg No. 363',
     details:
-      'Admitted 21/06/2022 (8th A) • Left 21/05/2025 after completing Std. 10th • Student ID: 2015271902053100015.',
-    image: '/documents/doc_personal_p5.jpg',
+      'Completed Secondary School Certificate (Std. 10th). Original leaving certificate scan & student registration numbers withheld publicly for privacy.',
+    isPrivateProtected: true,
   },
   {
     id: 'mscit-certificate',
     title: 'MS-CIT Certificate (Maharashtra State Certificate in Information Technology)',
     institutionOrAuthority:
       'Maharashtra State Board of Technical Education (MSBTE), Mumbai & MKCL',
-    marksOrResult: '73 / 100 (73%) • Learning Process: 39/50 • Final Exam: 34/50',
+    marksOrResult: '73 / 100 (73%) • Exam: May 2023',
     issueDate: '10 July 2023',
-    referenceNumber: 'Sr. No. 23-6005155 • Exam: May 2023',
     details:
-      'Official MS-CIT state IT certification awarded to Aditya Santosh Tayde.',
-    image: '/documents/doc_personal_p4.jpg',
+      'Official MS-CIT state IT certification. Original scan containing barcode, signature, photo & serial number withheld publicly for privacy.',
+    isPrivateProtected: true,
   },
 ];
 
@@ -1224,17 +1208,16 @@ export const ACHIEVEMENT_PARTICIPATION_DOCS: DocumentArchiveItem[] = [
     title: 'Smart India Hackathon 2026 — Team Shetkari Raja Nomination',
     institutionOrAuthority: 'Sanjivani University — School of Engineering & Technology',
     issueDate: '16/09/2026',
-    referenceNumber: 'Ref. SU/SIH26/SET/05 • AICTE/UGC Reg. U-1355',
     details:
-      'Official university team nomination letter for Smart India Hackathon 2026 listing Aditya Tayde (Integrated B.Tech CSE SY, 2026-27) in Team Shetkari Raja.',
-    image: '/documents/doc_school_college_p4.jpg',
+      'Official university team nomination for Smart India Hackathon 2026 (Team Shetkari Raja, Integrated B.Tech CSE SY). Document scan withheld publicly to protect teammates contact details & official signatures.',
+    isPrivateProtected: true,
   },
   {
     id: 'sibsa-appreciation',
     title: 'SIBSA — Certificate of Appreciation',
     institutionOrAuthority: 'Sanjivani University (School of Engineering & Technology) — SIBSA',
     details:
-      'Certificate of Appreciation presented to Aditya Santosh Tayde by SIBSA, SOET, Sanjivani University (signed by Faculty Coordinator and HOD).',
+      'Certificate of Appreciation presented to Aditya Santosh Tayde by SIBSA, SOET, Sanjivani University.',
     image: '/documents/doc_school_college_p5.jpg',
   },
   {
@@ -1262,10 +1245,9 @@ export const ACHIEVEMENT_PARTICIPATION_DOCS: DocumentArchiveItem[] = [
       'Government of Maharashtra — Maharashtra State Board of Art Education, Mumbai',
     marksOrResult: 'Grade C',
     issueDate: '11 Jan 2025',
-    referenceNumber: 'Ref. I127038/20240751',
     details:
-      'Passed the Government of Maharashtra Intermediate Grade Drawing Examination (2024) with Grade C.',
-    image: '/documents/doc_school_college_p1.jpg',
+      'Passed the Government of Maharashtra Intermediate Grade Drawing Examination (2024) with Grade C. Scan containing official QR verification code & serial withheld publicly for document security.',
+    isPrivateProtected: true,
   },
   {
     id: 'kaggle-python-coder-doc',

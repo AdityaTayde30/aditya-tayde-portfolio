@@ -158,12 +158,7 @@ function DeccanHorse({
 
   return (
     <group position={position} rotation={[0, rotY, 0]}>
-      {/* Body */}
-      <mesh position={[0, 1.05, 0]} castShadow>
-        <capsuleGeometry args={[0.32, 0.95, 6, 12]} />
-        <meshStandardMaterial color={color} roughness={0.78} />
-      </mesh>
-      {/* Rotate body cylinder horizontally via wrapper */}
+      {/* Horizontal horse torso */}
       <mesh position={[0, 1.05, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
         <capsuleGeometry args={[0.31, 0.9, 6, 12]} />
         <meshStandardMaterial color={color} roughness={0.76} />

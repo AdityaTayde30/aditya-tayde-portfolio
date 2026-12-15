@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, useMemo, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { createWovenClothTexture } from './textures';
@@ -83,6 +83,17 @@ export const MarathaWarrior = forwardRef<
       dhoti: new THREE.MeshStandardMaterial({ color: '#d8ceb8', roughness: 0.82 }),
     };
   }, [customization.turbanColor, customization.armorStyle, customization.tunicColor]);
+
+  useEffect(() => {
+    return () => {
+      Object.values(materials).forEach((mat) => {
+        if ('map' in mat && mat.map) {
+          mat.map.dispose();
+        }
+        mat.dispose();
+      });
+    };
+  }, [materials]);
 
   const animStateRef = useRef<WarriorAnimState>({
     speed: 0,

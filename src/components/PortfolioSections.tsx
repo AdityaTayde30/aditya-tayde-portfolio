@@ -934,22 +934,34 @@ export function PortfolioSectionContent({
                   className="flex flex-col justify-between rounded-xl border border-gold/20 bg-basalt/80 overflow-hidden transition hover:border-saffron/60"
                 >
                   <div>
-                    <button
-                      type="button"
-                      onClick={() => setLightboxDoc(doc)}
-                      className="group relative block h-48 w-full overflow-hidden bg-black/50 text-left"
-                      aria-label={`View full scan of ${doc.title}`}
-                    >
-                      <img
-                        src={doc.image}
-                        alt={doc.title}
-                        loading="lazy"
-                        className="h-full w-full object-contain bg-obsidian/90 p-1.5 transition duration-300 group-hover:scale-[1.03]"
-                      />
-                      <span className="absolute right-2.5 bottom-2.5 rounded bg-obsidian/85 px-2 py-0.5 text-[10px] font-semibold text-gold border border-gold/30">
-                        Inspect Document
-                      </span>
-                    </button>
+                    {doc.image && !doc.isPrivateProtected ? (
+                      <button
+                        type="button"
+                        onClick={() => setLightboxDoc(doc)}
+                        className="group relative block h-48 w-full overflow-hidden bg-black/50 text-left"
+                        aria-label={`View full scan of ${doc.title}`}
+                      >
+                        <img
+                          src={doc.image}
+                          alt={doc.title}
+                          loading="lazy"
+                          className="h-full w-full object-contain bg-obsidian/90 p-1.5 transition duration-300 group-hover:scale-[1.03]"
+                        />
+                        <span className="absolute right-2.5 bottom-2.5 rounded bg-obsidian/85 px-2 py-0.5 text-[10px] font-semibold text-gold border border-gold/30">
+                          Inspect Document
+                        </span>
+                      </button>
+                    ) : (
+                      <div className="flex h-32 w-full flex-col items-center justify-center gap-2 border-b border-gold/15 bg-obsidian/70 px-4 text-center">
+                        <ShieldCheck className="h-7 w-7 text-gold/85" />
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-gold">
+                          Private Government Record Protected
+                        </span>
+                        <span className="text-[10px] text-parchment/60">
+                          Original scan withheld from public web access • Available on request
+                        </span>
+                      </div>
+                    )}
 
                     <div className="p-4 space-y-2">
                       <h4 className="font-display text-sm font-bold text-parchment leading-snug">
@@ -1012,11 +1024,13 @@ export function PortfolioSectionContent({
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <img
-                src={lightboxDoc.image}
-                alt={lightboxDoc.title}
-                className="max-h-[75vh] w-full rounded-lg object-contain bg-obsidian"
-              />
+              {lightboxDoc.image && (
+                <img
+                  src={lightboxDoc.image}
+                  alt={lightboxDoc.title}
+                  className="max-h-[75vh] w-full rounded-lg object-contain bg-obsidian"
+                />
+              )}
             </div>
           </div>
         )}
