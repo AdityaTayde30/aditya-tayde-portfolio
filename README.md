@@ -1,201 +1,231 @@
 # ADITYAGAD – THE LEGACY OF SWARAJYA
 
-An interactive, open-world Maratha-inspired 3D developer portfolio built for **Aditya Tayde** (*Integrated B.Tech CSE | Software Developer | AI/ML Enthusiast*), pairing a third-person 3D hill-fort exploration experience with a fast, accessible **Recruiter Mode (Standard Portfolio)**.
+> Interactive open-world 3D developer portfolio built with **React**, **TypeScript**, **Vite**, **Three.js**, and **Tailwind CSS** — pairing a playable Sahyadri hill-fort experience with a fast **Recruiter Mode** conventional portfolio.
 
-🌐 **Live Website:** https://aditya-tayde-portfolio.vercel.app/  
-📄 **Resume PDF:** [Aditya_Tayde_Resume.pdf](https://aditya-tayde-portfolio.vercel.app/resume/Aditya_Tayde_Resume.pdf)
+🌐 **Live Portfolio:** https://aditya-tayde-portfolio.vercel.app/  
+📄 **Resume PDF:** [Download Resume (PDF)](https://aditya-tayde-portfolio.vercel.app/resume/Aditya_Tayde_Resume.pdf)  
+💻 **Repository:** https://github.com/AdityaTayde30/aditya-tayde-portfolio
+
+> **Recommended GitHub Repository Description:**  
+> `Interactive open-world Maratha-inspired 3D developer portfolio (Adityagad) with third-person exploration, mobile touch controls, and a conventional Recruiter Mode — built with React, TypeScript, Vite & Three.js.`
 
 ---
 
-## Screenshots
+## Recruiter Quick Overview
 
-### Title Gate & Minimal Launch Screen
+| Highlights (Source-Verified) | Summary |
+| :--- | :--- |
+| **Candidate** | **Aditya Tayde** — Integrated B.Tech CSE \| Software Developer \| AI/ML Enthusiast (Maharashtra, India) |
+| **Two Viewing Modes** | **3D Kingdom Mode** (walkable third-person citadel) & **Recruiter Mode** (conventional portfolio) |
+| **Interactive World Locations** | **13 Hall Locations** + interactive **Maha Dwar** entrance gates & **Gupt Bhuyar** hidden passage |
+| **Featured Projects** | *Shetkari Raja*, *AI Chat Assistant*, *Student Management System*, *Portfolio Website and Interactive Engine* |
+| **Credentials & Documents** | **36 Certificates** (`15 LinkedIn Learning`), **16 Google Cloud Skills Boost** badges, **8 Google Builders Hub** badges, **4 Credly** badges, **3 Kaggle** badges, **18 Document Vault** scans, **10 Social/Developer Profiles** |
+
+---
+
+## Live Demo & Screenshots
+
+### Title Gate (`Start` & `Options` Launcher)
 ![Adityagad Launch Screen](docs/screenshots/desktop-title-gate.png)
 
-### Desktop 3D Kingdom Gameplay (`Adityagad Courtyard`)
+### Desktop 3D Open World (`Rajmahal • Adityagad Courtyard`)
 ![Adityagad 3D Kingdom Desktop](docs/screenshots/desktop-3d-kingdom.png)
 
 ### Recruiter Mode (Conventional Portfolio Navigation)
 ![Recruiter Mode Portfolio View](docs/screenshots/desktop-recruiter-portfolio.png)
 
-### Mobile Touch Controls (`390x844` Portrait Viewport)
+### Mobile Portrait 3D Gameplay (`390x844` Touch Controls)
 ![Mobile 3D Virtual Joystick and Touch Controls](docs/screenshots/mobile-3d-controls.png)
 
 ---
 
-## Project Overview & 3D Concept
+## Portfolio World & Architecture
 
-Rather than presenting only a static scrolling page, **Adityagad** reimagines the portfolio as a walkable Sahyadri-inspired hill fort where each architectural hall represents a real section of Aditya Tayde's developer profile:
+### 1. Kingdom Locations Mapped to Portfolio Content (`src/data/portfolio.ts`)
+1. **Rajmahal • Adityagad** (`home`) — Royal Citadel & Personal Introduction
+2. **Dastavej Mahal** (`resume`) — Interactive Resume Preview, Download PDF & Print
+3. **Document Vault** (`documents`) — 3-section official scan archive (`Personal & Government Documents`, `Education & Academic Certificates`, `Achievements & Participation Certificates`)
+4. **Yoddha Maidan** (`skills`) — Programming, Web, Database, Linux, Tools, AI/ML & Soft Skills
+5. **Ranniti Sabha** (`projects`) — Featured Software & Mobile Builds
+6. **Vidya Mandir** (`education`) — Academic Journey & Grades
+7. **Vijay Kaksha** (`certificates`) — Certificates, Kaggle Badges, Credly Digital Credentials, Hackathons & Workshops
+8. **Google Cloud Hall** (`google-badges`) — 16 Google Cloud Skills Boost Badges (Diamond League • 6,138 pts) & 8 Google Builders Hub Badges
+9. **Council Hall** (`leadership`) — Promotional Campaigns, Technical Events & Teamwork
+10. **Innovation Lab** (`innovation`) — `PATIL AI` (`n8n` workflow) & Applied AI/ML Experiments
+11. **Research Hall** (`research`) — Verified Editorial Chapter Proposal & Publication Status
+12. **Nazar Buruj** (`contact`) — Direct Contact Actions, Form Validation & All Verified Profiles
+13. **Shantivan** (`shantivan`) — Outer Sanctuary Garden, **Collectible Knowledge Scrolls (`6`)** & **Royal Notice Board (`4`)**
 
-- **Fictional Player Avatar:** An original third-person Maratha warrior with customizable *Pheta* turban/drape colors, *Angarkha* tunic shades, cuirass finish (`steel`, `brass`, `iron`), flowing sash/cloak, and ceremonial *Dhal* shield.
-- **Open-World Citadel & Outer Village:**
-  1. **Rajmahal • Adityagad** — Main Kingdom & Personal Introduction
-  2. **Dastavej Mahal** — Interactive Resume Viewer, Download & Print + **Document Vault** (`Personal & Government Documents`, `Education & Academic Certificates`, `Achievements & Participation Certificates`)
-  3. **Yoddha Maidan** — Technical Skills & Core CS Foundations
-  4. **Ranniti Sabha** — Featured Engineering Projects (`Shetkari Raja`, `AI Chat Assistant`, `Student Management System`, `Portfolio Engine`)
-  5. **Vidya Mandir** — Education Journey
-  6. **Vijay Kaksha** — Certifications & Achievements (`15 LinkedIn Learning Courses`, `4 Credly Badges`, `3 Kaggle Badges`, Workshops & Hackathons)
-  7. **Google Cloud Hall** — `16 Google Cloud Skills Boost Badges` (Diamond League, 6,138 pts) & `8 Google Builders Hub Badges`
-  8. **Council Hall** — Leadership & Campus Campaigns
-  9. **Innovation Lab** — AI Automation & `PATIL AI` (`n8n` Workflow)
-  10. **Research Hall** — Verified Scholarly Proposal & Actual Publication Status
-  11. **Nazar Buruj** — Direct Contact, Form Validation & Verified Social/Developer Profiles
-  12. **Shantivan** — Outer Garden, Sanctuary Pond, Knowledge Scrolls Codex & Royal Notice Board
-  13. **Maha Dwar** — Hinged double teak/iron entrance gates leading across the moat bridge (`Setu`) into **Peth Village**, animated villagers & patrol guards, horses, a rolling bullock cart, and the hidden **Gupt Bhuyar** passage behind the east wall.
+### 2. High-Level System Architecture
 
-Visitors who prefer direct browsing can click **Options -> Normal Portfolio (Recruiter Mode)** at launch or **Recruiter Mode** in the top HUD at any time.
+```text
++-------------------------------------------------------------------+
+|                         src/App.tsx                               |
+|   State Controller • Progressive Loader • LocalStorage Persistence |
+|   WebGL Check • Mode Switch (Title Gate / 3D World / Recruiter)   |
++----------------+----------------------------------+---------------+
+                 |                                  |
+                 v                                  v
++----------------------------------+   +----------------------------+
+|   3D Game Layer (Lazy Loaded)    |   |   Portfolio & UI Overlay   |
+|----------------------------------|   |----------------------------|
+| src/three/MarathaFortScene.tsx   |   | src/components/            |
+|  • React Three Fiber <Canvas>    |   |  • GameHud (Mini-Map/Help) |
+|  • Sky, Stars, Fog & Rain        |   |  • MobileControls          |
+|  • Raycasted 3rd-Person Camera   |   |  • PauseMenu (Settings)    |
+|                                  |   |  • WorldMapModal           |
+| src/three/fortPhysics.ts         |   |  • WorldFeaturesModals     |
+|  • AABB walls, stairs & bridge   |   |  • PortfolioDrawer         |
+|  • Working Maha Dwar gate bounds |   |  • ClassicPortfolioView    |
+|  • Hidden Gupt Bhuyar gap        |   |  • PortfolioSections       |
+|                                  |   +-------------+--------------+
+| src/three/MarathaWarrior.tsx     |                 |
+|  • Animated articulated character |                 v
+|  • Customizable Pheta/Armor/Shield|  +----------------------------+
+|                                  |   | src/data/portfolio.ts      |
+| src/three/LivingWorld.tsx        |   | Single source of truth for |
+|  • NPCs, Horses, Bullock Cart    |   | locations, resume, badges, |
+|  • Scrolls & Notice Board        |   | docs, scrolls & notices    |
+|                                  |   +----------------------------+
+| src/three/textures.ts            |
+|  • Procedural PBR canvas maps    |
++----------------------------------+
+```
+
+- **Performance Engineering:** Movement, gravity, stair ramps, camera occlusion raycasting, and character limb animation run inside `useFrame` using mutable refs to avoid React re-renders at 60 FPS. The heavy 3D scene chunk (`Three.js` + `@react-three/fiber`) is lazy-loaded via `React.lazy` in [src/App.tsx](src/App.tsx).
+- **Procedural PBR Assets:** [src/three/textures.ts](src/three/textures.ts) synthesizes paired diffuse (`map`), height (`bumpMap`), and surface `roughnessMap` textures (with `anisotropy = 8`) plus woven cloth maps at startup without external 3D texture packs.
+
+### 3. Project Directory Structure
+
+```text
+aditya-tayde-portfolio/
+├── index.html                        # Entry HTML, Google verification tag, SEO metadata, JSON-LD & <noscript>
+├── package.json                      # Vite scripts & dependency manifest
+├── vercel.json                       # Static SPA rewrite rule
+├── LICENSE                           # MIT License (Copyright (c) 2026 AdityaTayde30)
+├── docs/screenshots/                 # Verified Desktop & Mobile PNG screenshots
+├── public/
+│   ├── robots.txt                    # Crawl permissions & sitemap directive
+│   ├── sitemap.xml                   # XML sitemap (homepage & resume PDF)
+│   ├── badges/                       # Google Cloud, Google Builders Hub & Credly badges
+│   ├── certificates/                 # LinkedIn Learning (15 PDFs), Kaggle (3), Hackathons & Workshops
+│   ├── documents/                    # Verified 3-section Document Vault image scans
+│   └── resume/Aditya_Tayde_Resume.pdf
+└── src/
+    ├── App.tsx
+    ├── main.tsx
+    ├── index.css
+    ├── audio/soundscape.ts
+    ├── components/
+    ├── data/portfolio.ts
+    └── three/
+```
 
 ---
 
 ## Technology Stack
 
-Verified directly from [package.json](package.json):
+Verified directly against [package.json](package.json):
 
-| Layer | Technology |
-| :--- | :--- |
-| **UI Framework** | React 18 (`react`, `react-dom`) + TypeScript (`5.6`) |
-| **Build Tooling** | Vite 6 (`@vitejs/plugin-react`) |
-| **3D Rendering Engine** | Three.js (`three`), React Three Fiber (`@react-three/fiber`), `@react-three/drei` |
-| **Styling & Motion** | Tailwind CSS (`tailwindcss`), PostCSS, Framer Motion (`framer-motion`) |
-| **Icons & Audio** | Lucide React (`lucide-react`), procedural Web Audio API soundscape (`src/audio/soundscape.ts`) |
-| **Deployment & Hosting** | Vercel (`vercel.json` static SPA routing) synced with GitHub (`main` branch) |
+- **Frontend:** React 18 (`react`, `react-dom`), TypeScript `5.6`
+- **Build Tool:** Vite 6 (`@vitejs/plugin-react`)
+- **3D Engine & Scene Graph:** Three.js (`three`), `@react-three/fiber`, `@react-three/drei`
+- **Styling & Animation:** Tailwind CSS, PostCSS, Framer Motion (`framer-motion`), Lucide Icons (`lucide-react`)
+- **Audio:** Procedural Web Audio API (`src/audio/soundscape.ts`)
+- **Hosting:** Vercel static SPA deployment
 
-*(Note: This project is built as a client-side React + Vite SPA, not Next.js.)*
+*(Explicit note: This project uses React, TypeScript, Vite, and Three.js — **not** Next.js.)*
 
 ---
 
-## Installation & Local Development
+## Gameplay Controls & Navigation
 
-### Prerequisites
-- **Node.js** `18+` (recommended `20.x` or `22.x`)
-- **npm** `9+`
+| Mode | Action | Control |
+| :--- | :--- | :--- |
+| **Desktop 3D** | Move / Sprint / Jump | `WASD` or `Arrow Keys` / `Shift` / `Space` |
+| **Desktop 3D** | Rotate / Zoom Camera | `Click & Drag` / `Mouse Wheel` |
+| **Desktop 3D** | Open Hall / Settings | `E` (inside glowing ring) / `ESC` |
+| **Mobile & Tablet** | Move (Portrait & Landscape) | Bottom-left virtual joystick |
+| **Mobile & Tablet** | Look Around | Swipe anywhere on right side of screen |
+| **Mobile & Tablet** | Sprint / Jump / Open Hall | `Walk/Run`, `Jump` & contextual `Interact` buttons |
+| **Fast Travel** | Jump to any Building | Click live **Mini-Map** or **World Map** -> `Walk Here` / `Open Hall` |
+| **Conventional Web** | Bypass 3D World | **Options -> Normal Portfolio (Recruiter Mode)** or HUD **Recruiter Mode** |
 
-### Steps
+---
+
+## Setup, Installation & Deployment
+
+### Local Development
 ```bash
-# 1. Clone the repository
 git clone https://github.com/AdityaTayde30/aditya-tayde-portfolio.git
 cd aditya-tayde-portfolio
-
-# 2. Install dependencies
 npm install
-
-# 3. Start local Vite development server
 npm run dev
 ```
-Open `http://localhost:5173/` in your browser.
+Visit `http://localhost:5173/`.
 
-### Production Build & Preview
+### Build & Local Production Preview
 ```bash
-# Type-check with TypeScript and build optimized dist/ assets
 npm run build
-
-# Preview the production bundle locally
 npm run preview
 ```
 
----
-
-## Project Structure & Architecture
-
-```text
-aditya-tayde-portfolio/
-├── index.html                        # Root HTML entry, Google verification tag, SEO metadata, JSON-LD & <noscript> fallback
-├── package.json                      # Dependencies & Vite scripts
-├── vercel.json                       # SPA rewrite rules for Vercel deployment
-├── docs/
-│   └── screenshots/                  # Verified Desktop & Mobile screenshots
-├── public/
-│   ├── robots.txt                    # Search engine crawl directives & sitemap reference
-│   ├── sitemap.xml                   # XML sitemap for homepage & resume PDF
-│   ├── badges/                       # Google Cloud Skills Boost, Google Builders Hub & Credly badge images
-│   ├── certificates/                 # LinkedIn Learning (15 PDF renders), Kaggle (3), Hackathons & Workshops
-│   ├── documents/                    # Verified document archive scans (Personal, Academic, Achievements)
-│   └── resume/
-│       └── Aditya_Tayde_Resume.pdf   # Original downloadable resume PDF
-└── src/
-    ├── App.tsx                       # App state controller, progressive loader, localStorage persistence, audio/HUD wiring
-    ├── main.tsx                      # React entry point
-    ├── index.css                     # Tailwind layers, typography & mobile scroll-lock utilities
-    ├── audio/
-    │   └── soundscape.ts             # Optional Web Audio API ambient soundtrack & interaction chimes
-    ├── components/
-    │   ├── ClassicPortfolioView.tsx  # Recruiter Mode responsive layout & navigation
-    │   ├── GameHud.tsx               # Live SVG Mini-Map, Journey/Scroll progress, Help modal, Time/Weather triggers
-    │   ├── LoadingScreen.tsx         # Minimal Start / Options gate + WebGL unavailability fallback
-    │   ├── MobileControls.tsx        # Multi-touch virtual joystick & Walk/Run/Jump/Interact controls
-    │   ├── PauseMenu.tsx             # Graphics quality (Low/Med/High), Sound, Touch mode, Day/Night & Weather settings
-    │   ├── PortfolioDrawer.tsx       # In-game modal wrapper for interacting with 3D buildings
-    │   ├── PortfolioSections.tsx     # Data-driven views for all 13 portfolio sections + document/cert lightboxes
-    │   ├── WorldFeaturesModals.tsx   # Yoddha Warrior Customizer & Royal Notice Board (Rajpatra)
-    │   └── WorldMapModal.tsx         # Interactive Kingdom World Map & Fast Travel (Walk Here / Open Hall)
-    ├── data/
-    │   └── portfolio.ts              # Typed source-verified portfolio, badge, certificate, project & lore data
-    └── three/
-        ├── fortPhysics.ts            # AABB wall/tower colliders, staircases, moat bridge & hidden chamber geometry
-        ├── LivingWorld.tsx           # Patrol guards, Peth villagers, horses, bullock cart, rain, notice board & scrolls
-        ├── MarathaFortScene.tsx      # 3D Canvas, Sky/Stars, paired PBR materials, Sahyadri plateau & third-person camera
-        ├── MarathaWarrior.tsx        # Articulated third-person customizable Maratha warrior character
-        └── textures.ts               # Procedural canvas PBR diffuse, bump, roughness & woven-cloth textures
-```
+### Vercel Deployment
+This repository is connected directly to Vercel via [vercel.json](vercel.json) (`vite` framework preset):
+1. Push commits to the `main` branch (`git push origin main`).
+2. Vercel automatically runs `npm run build` (`tsc && vite build`), outputs `dist/`, serves static files (`sitemap.xml`, `robots.txt`, PDFs, assets), and falls back to `/index.html` for SPA routes.
+3. For manual CLI deployment:
+   ```bash
+   npx vercel --prod
+   ```
 
 ---
 
-## Gameplay Controls & Portfolio Navigation
+## Google SEO & Search Console Setup
 
-### Desktop Controls
-| Input | Action |
-| :--- | :--- |
-| `W` `A` `S` `D` / `Arrow Keys` | Move character around Adityagad & Peth Village |
-| `Shift` | Sprint |
-| `Space` | Jump (stairs, causeway, bridge & courtyard) |
-| `Click & Drag` | Orbit third-person camera freely around the warrior |
-| `Mouse Wheel` | Zoom camera in / out (with wall collision clamping) |
-| `E` | Open portfolio hall when standing inside an interaction ring |
-| `ESC` | Open Settings / Pause Menu or close open modals |
-
-### Mobile & Tablet Controls (Portrait & Landscape)
-- **Virtual Joystick (Bottom-Left):** Multi-touch steering pad (`changedTouches` tracked by identifier).
-- **Camera Swipe (Right Half of Screen):** Swipe freely on the right side while walking simultaneously with the left thumb.
-- **Action Buttons (Bottom-Right):** Dedicated **Walk/Run**, **Jump**, and contextual **Interact** buttons.
-- **Scroll Protection:** Uses `touch-action: none` and `overscroll-behavior: none` on `.game-surface` to prevent accidental page scrolling during gameplay.
-
-### Conventional Navigation
-- Click **Options -> Normal Portfolio (Recruiter Mode)** on the title gate or **Recruiter Mode** from the top HUD bar to jump immediately to a clean, conventional web portfolio with sticky header navigation.
-
----
-
-## Google SEO & Search Console Implementation
-
-Configured inside [index.html](index.html), [public/sitemap.xml](public/sitemap.xml), and [public/robots.txt](public/robots.txt):
-- **Ownership Verification:** Includes `<meta name="google-site-verification" content="s4opOr8Ap_ju52TXsYS0yvtX5vQGAJIFPZR9Wl5oc3E" />` in `<head>` (no duplicates).
-- **Canonical URL & Meta Tags:** Canonical link (`https://aditya-tayde-portfolio.vercel.app/`), descriptive `<title>`, `<meta name="description">`, `<meta name="robots" content="index, follow" />`, Open Graph, and Twitter Card metadata.
-- **Structured Data:** `schema.org/Person` JSON-LD block describing Aditya Tayde's headline, location (`Maharashtra, India`), verified skills, contact info, and external developer profile `sameAs` links.
-- **Crawl Accessibility:** Sitemap (`sitemap.xml`), `robots.txt` pointing cleanly to the live sitemap, plus semantic `<noscript>` portfolio summary & verified links.
+Implemented in [index.html](index.html), [public/sitemap.xml](public/sitemap.xml), and [public/robots.txt](public/robots.txt):
+- **Ownership Verification Tag:** `<meta name="google-site-verification" content="s4opOr8Ap_ju52TXsYS0yvtX5vQGAJIFPZR9Wl5oc3E" />` in `<head>` (verified single occurrence).
+- **Metadata & Canonical:** `<link rel="canonical" href="https://aditya-tayde-portfolio.vercel.app/" />`, descriptive SEO `<title>`, `<meta name="description">`, `<meta name="robots" content="index, follow" />`, Open Graph, and Twitter tags.
+- **Structured Data:** Valid `schema.org/Person` JSON-LD with verified skills (`knowsAbout`), contact info, and external developer profile `sameAs` URLs.
+- **Crawler Discovery:** `sitemap.xml` and `robots.txt` served at root with `HTTP 200`, plus `<noscript>` portfolio summary links.
 
 ---
 
 ## Verified Features, Limitations & Future Improvements
 
 ### Verified Working Features
-- Playable 3D fortress & outer village with collision physics, camera occlusion raycasting, third-person animations, and fast travel via World Map / live SVG Mini-Map.
-- Dynamic Time-of-Day (`Sunrise`, `Noon`, `Sunset`, `Night` with stars, `Auto` solar arc) and Weather (`Clear`, `Rain`, `Fog`).
-- Persistent local progress (`localStorage`: explored halls, collected Knowledge Scrolls, graphics quality, touch mode, and warrior customization).
-- Graphics quality scaler (`Low`, `Medium`, `High`) tuning DPR, shadow resolution, and particle density for mobile & desktop devices, plus automatic WebGL fallback to Recruiter Mode.
-- Verified real credentials: `16 Google Cloud Skills Boost` badges, `8 Google Builders Hub` badges, `4 Credly` badges, `3 Kaggle` badges, `15 LinkedIn Learning` certificates, Hackathons, Resume PDF preview/download, and `3-section Document Vault`.
+- Third-person movement across courtyard, rampart stairs, moat bridge (`Setu`), Peth Village, Shantivan Garden, and hidden Gupt Bhuyar sanctuary with collision & camera raycasting.
+- Working **Maha Dwar** gate (open/close toggle), dynamic **Day/Night cycle** (`Sunrise`, `Noon`, `Sunset`, `Night`, `Auto`), **Weather** (`Clear`, `Rain`, `Fog`), **Warrior Customizer**, **6 Collectible Scrolls**, and **Royal Notice Board**.
+- Client-side `localStorage` persistence (`maratha_kingdom_save_v1`), responsive mobile touch controls in Portrait & Landscape, `Low`/`Medium`/`High` Graphics Quality presets, and WebGL fallback.
 
 ### Current Limitations
-- **Client-Side Rendering (SPA):** Because Vite builds a client-side React SPA without server-side pre-rendering, full interactive DOM content hydrates in JavaScript (mitigated for crawlers via JSON-LD, meta tags, `sitemap.xml`, `robots.txt`, and `<noscript>` content).
-- **Contact Form Dispatch:** Contact form performs client-side validation and opens a pre-filled `mailto:` dispatch rather than submitting through a server-side email API.
-- **Browser Local Storage:** Saved exploration progress and character customization stay local to the visitor's browser.
+- **Client-Side SPA Rendering:** Pages hydrate in the browser rather than using SSR/SSG pre-rendering.
+- **Contact Form Delivery:** Performs client-side validation and opens a pre-filled `mailto:` draft instead of posting to a backend mail server.
+- **Local Progress Scope:** Exploration progress and character customization are saved per browser via `localStorage`.
 
 ### Future Improvements
-- Add optional static pre-rendering (`vite-ssg` / SSR) for instant HTML indexing of every project and credential card.
-- Connect the Contact form to a serverless email endpoint (e.g., Resend or Vercel Functions) alongside the `mailto:` fallback.
-- Support keyboard accessibility shortcuts directly inside the 3D World Map and customizable camera sensitivity sliders in Settings.
+- Add static pre-rendering (`vite-ssg`) or hybrid route snapshots for richer search snippets.
+- Connect the Contact form to a serverless email API endpoint with rate limiting alongside the `mailto:` fallback.
 
 ---
 
-## GitHub Repository Topics
+## Contributing
 
-Recommended topics for this repository (`Next.js` intentionally excluded as Vite + React is used):
+Contributions, bug reports, and UI/accessibility suggestions are welcome:
+1. Fork the repository and create a feature branch (`git checkout -b fix/short-description`).
+2. Keep existing portfolio data strictly accurate (no fabricated credentials or awards).
+3. Run `npm run build` (`tsc && vite build`) and verify both **3D Mode** and **Recruiter Mode** before opening a Pull Request.
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details (`Copyright (c) 2026 AdityaTayde30`).
+
+---
+
+## GitHub Topics
+
+Add these topics under **About -> Topics** in GitHub (`nextjs` omitted since this project uses React + Vite):
+
 `personal-portfolio` `threejs` `react` `typescript` `3d-portfolio` `web-development` `google-search-console`
